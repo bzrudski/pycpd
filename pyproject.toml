@@ -28,7 +28,7 @@ dependencies = [
 Homepage = "https://github.com/siavashk/pycpd"
 
 [dependency-groups]
-dev = ["pytest", "ruff", "isort", "twine", "pdoc3"]
+dev = ["pytest", "ruff", "pdoc3"]
 visualization = ["matplotlib"]
 
 [tool.ruff.lint]
