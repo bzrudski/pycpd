@@ -1,30 +1,28 @@
 autoformat:
-	# set -e
-	# isort .
-	# black --config pyproject.toml .
+	uv run --locked ruff check --fix .
+	uv run --locked ruff format .
 
 lint:
-	# set -e
-	# isort -c .
-	# black --check --config pyproject.toml .
+	uv run --locked ruff check .
+	uv run --locked ruff format --check .
 
 test:
 	set -e
-	pytest
+	uv run --locked pytest
 
 dev:
-	pip install pytest black isort twine wheel pdoc3
+	uv sync --locked --group dev
 
 requirements:
-	python -m pip install -r requirements.txt
+	uv sync --locked
 
 build:
-	pip install .
+	uv build
 
 visualize:
-	pip install matplotlib
+	uv sync --group visualization
 
 doc:
-	pdoc --output-dir docs/ --html --force pycpd 
+	uv run --locked pdoc --output-dir docs/ --html --force pycpd
 	mv docs/pycpd/* docs/
 	rm -rf docs/pycpd
