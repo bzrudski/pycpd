@@ -1,12 +1,10 @@
 autoformat:
-	# set -e
-	# isort .
-	# black --config pyproject.toml .
+	uv run --locked ruff check --fix .
+	uv run --locked ruff format .
 
 lint:
-	# set -e
-	# isort -c .
-	# black --check --config pyproject.toml .
+	uv run --locked ruff check .
+	uv run --locked ruff format --check .
 
 test:
 	set -e

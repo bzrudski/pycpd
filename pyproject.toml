@@ -28,8 +28,11 @@ dependencies = [
 Homepage = "https://github.com/siavashk/pycpd"
 
 [dependency-groups]
-dev = ["pytest", "black", "isort", "twine", "pdoc3"]
+dev = ["pytest", "ruff", "isort", "twine", "pdoc3"]
 visualization = ["matplotlib"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pycpd"]
