@@ -1,4 +1,3 @@
-from builtins import super
 import numpy as np
 import numbers
 from .deformable_registration import DeformableRegistration

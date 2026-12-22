@@ -1,4 +1,3 @@
-from builtins import super
 import numpy as np
 from .emregistration import EMRegistration
 from .utility import is_positive_semi_definite
